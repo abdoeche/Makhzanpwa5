@@ -1,0 +1,25 @@
+# Netlify _headers — يضبط ترويسات HTTP الصحيحة لـ PWA
+
+# Service Worker: لا تخزينه في الكاش إطلاقاً (يجب أن يتحقق المتصفح منه دائماً)
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+
+# Manifest: content-type صريح مطلوب لـ Chrome
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: no-cache
+
+# الأيقونات: تخزين طويل (لا تتغير إلا بتغيير اسم الملف)
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# الصفحة الرئيسية: لا تخزين (حتى يتحقق المتصفح من تحديثات التطبيق)
+/index.html
+  Cache-Control: no-cache, no-store, must-revalidate
+
+# كل الملفات: أضف رأس الأمان الأساسي
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
